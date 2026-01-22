@@ -1,7 +1,5 @@
 # SSH ProxyJump (Bastion)
 
-Depuis `cli-client`, l'accès à `srv-storage` se fait via `gw-bastion` (jump host),
-avec des clés SSH (pas de mot de passe).
+From `cli-client`, access to `srv-storage` is done via `gw-bastion` (jump host) using SSH keys only (no password authentication).
 
-Objectif : point d'entrée unique, puis durcissement réseau (firewall) pour limiter
-l'accès direct aux serveurs internes.
+Goal : enforce a single entry point to the lab, then rely on network hardening (firewall) to prevent direct access to internal servers.
