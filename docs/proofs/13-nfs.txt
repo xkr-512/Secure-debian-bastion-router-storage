@@ -1,0 +1,9 @@
+cli-client: 2026-01-22T21:21:47+01:00
+
+exports:
+
+mount:
+192.168.56.11:/srv/storage/nfs on /mnt/nfs type nfs4 (rw,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=192.168.56.12,local_lock=none,addr=192.168.56.11)
+
+write test:
+-rw-rw-r-- 1 nfs nfs 0 22 janv. 21:20 /mnt/nfs/cli-client-write-test
