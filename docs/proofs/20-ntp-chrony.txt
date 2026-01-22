@@ -1,0 +1,57 @@
+cli-client: 2026-01-22T22:39:01+01:00
+
+gw-bastion chrony tracking:
+Reference ID    : ACE82C9C (172-232-44-156.ip.linodeusercontent.com)
+Stratum         : 4
+Ref time (UTC)  : Thu Jan 22 21:37:57 2026
+System time     : 0.000000820 seconds slow of NTP time
+Last offset     : +0.000828444 seconds
+RMS offset      : 0.000828444 seconds
+Frequency       : 1.779 ppm slow
+Residual freq   : +915.098 ppm
+Skew            : 1000000.000 ppm
+Root delay      : 0.053572070 seconds
+Root dispersion : 63.963459015 seconds
+Update interval : 1.8 seconds
+
+gw-bastion chrony sources:
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^+ silas.dioptre.fr              2   6    17    63    +48ms[  +49ms] +/-  115ms
+
+srv-storage chrony tracking:
+Reference ID    : 524375BE (vil35-1_migr-82-67-117-190.fbx.proxad.net)
+Stratum         : 3
+Ref time (UTC)  : Thu Jan 22 21:38:38 2026
+System time     : 0.000014735 seconds fast of NTP time
+Last offset     : -0.009269033 seconds
+RMS offset      : 0.009269033 seconds
+Frequency       : 0.000 ppm slow
+Residual freq   : +0.355 ppm
+Skew            : 1000000.000 ppm
+Root delay      : 0.066963367 seconds
+Root dispersion : 24.249094009 seconds
+Update interval : 1.4 seconds
+
+srv-storage chrony sources:
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^- silas.dioptre.fr              2   6    17    23  -8409us[-8409us] +/-   45ms
