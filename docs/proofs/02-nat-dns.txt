@@ -1,0 +1,17 @@
+cli-client: 2026-01-22T18:30:32+01:00
+
+## Connectivity
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=254 time=15.4 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=254 time=11.1 ms
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 11.076/13.231/15.387/2.155 ms
+
+## DNS
+2a04:4e42::644  debian.map.fastlydns.net deb.debian.org
+2a04:4e42:600::644 debian.map.fastlydns.net deb.debian.org
+
+## gw-bastion forwarding
+net.ipv4.ip_forward = 1
