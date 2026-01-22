@@ -1,0 +1,21 @@
+cli-client: 2026-01-22T22:34:13+01:00
+
+latest backup meta:
+date: 2026-01-22T22:29:11+01:00
+source: sysadmin@192.168.56.10 (whitelist)
+dest: /srv/storage/backups/gw-bastion/2026-01-22/
+files:
+  - /etc/hostname
+  - /etc/hosts
+  - /etc/nftables.conf
+  - /etc/sysctl.d/99-gw-bastion-router.conf
+  - /etc/ssh/sshd_config
+  - /etc/systemd/journald.conf
+  - /etc/lab-backup-test.conf
+rsync: ok
+
+timer:
+Fri 2026-01-23 02:15:00 CET      3h 40min -                                      - backup-gw-bastion.timer      backup-gw-bastion.service
+
+restore check on gw-bastion:
+hello backup
