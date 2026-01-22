@@ -1,0 +1,4 @@
+33:PermitRootLogin no
+38:PubkeyAuthentication yes
+40:AllowUsers sysadmin
+59:PasswordAuthentication no
