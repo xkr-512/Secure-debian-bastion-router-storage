@@ -1,0 +1,18 @@
+cli-client: 2026-01-22T21:48:42+01:00
+
+shares list:
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	samba           Disk      
+	IPC$            IPC       IPC Service (Samba 4.22.6-Debian-4.22.6+dfsg-0+deb13u1)
+	smbuser         Disk      Home Directories
+SMB1 disabled -- no workgroup available
+
+upload test:
+  .                                   D        0  Thu Jan 22 21:31:22 2026
+  ..                                  D        0  Thu Jan 22 21:31:22 2026
+  hostname-from-cli-client.txt        A       11  Thu Jan 22 21:48:44 2026
+
+		10206484 blocks of size 1024. 9664344 blocks available

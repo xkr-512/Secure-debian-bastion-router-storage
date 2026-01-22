@@ -8,3 +8,11 @@ id_ed25519
 # temp/editor
 *~
 *.swp
+
+# local credential files
+.smbcred
+*.cred
+
+# local credentials
+.smbcred
+*.cred
