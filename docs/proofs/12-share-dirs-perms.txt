@@ -1,0 +1,5 @@
+drwxr-xr-x 5 root share 4096 22 janv. 21:09 /srv/storage
+drwxrws--- 2 root share 4096 22 janv. 21:09 /srv/storage/nfs
+drwxrws--- 2 root share 4096 22 janv. 21:09 /srv/storage/samba
+share:x:1001:sysadmin
+uid=1000(sysadmin) gid=1000(sysadmin) groupes=1000(sysadmin),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev),103(bluetooth),1001(share)
