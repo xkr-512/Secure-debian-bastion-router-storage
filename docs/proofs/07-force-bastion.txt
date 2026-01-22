@@ -1,0 +1,7 @@
+cli-client: 2026-01-22T19:33:24+01:00
+
+Direct SSH to srv-storage (should fail):
+OK: direct SSH blocked
+
+ProxyJump SSH to srv-storage (should work):
+OK-VIA-BASTION
