@@ -1,0 +1,8 @@
+NAME    SIZE TYPE FSTYPE  MOUNTPOINTS
+sda      25G disk         
+├─sda1 23,7G part ext4    /
+├─sda2    1K part         
+└─sda5  1,3G part swap    [SWAP]
+sdb      10G disk         
+sdc      10G disk         
+sr0    50,7M rom  iso9660 
