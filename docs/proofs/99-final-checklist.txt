@@ -1,0 +1,61 @@
+cli-client: 2026-01-22T23:31:09+01:00
+
+== gw-bastion ==
+gw-bastion
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:fee5:337e/64 fe80::a00:27ff:fee5:337e/64 
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fe13:afdd/64 
+net.ipv4.ip_forward = 1
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iif "lo" accept
+		ct state established,related accept
+		iifname "enp0s8" ip saddr 192.168.56.0/24 tcp dport 22 accept
+		iifname "enp0s8" ip saddr 192.168.56.0/24 icmp type echo-request accept
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "enp0s8" oifname "enp0s3" ip saddr 192.168.56.0/24 accept
+		iifname "enp0s8" oifname "enp0s3" ip saddr 192.168.56.0/24 icmp type echo-request accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 192.168.56.0/24 oifname "enp0s3" masquerade
+	}
+}
+enabled
+active
+
+== srv-storage ==
+srv-storage
+/dev/mapper/vg_storage-lv_data ext4       9,8G    2,2M  9,3G   1% /srv/storage
+Personalities : [raid1] 
+md0 : active raid1 sdc[1] sdb[0]
+      10476544 blocks super 1.2 [2/2] [UU]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+
+unused devices: <none>
+enabled
+enabled
+active
+active
+
+== shares quick tests ==
+192.168.56.11:/srv/storage/nfs on /mnt/nfs type nfs4 (rw,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=192.168.56.12,local_lock=none,addr=192.168.56.11)
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	samba           Disk      
+	IPC$            IPC       IPC Service (Samba 4.22.6-Debian-4.22.6+dfsg-0+deb13u1)
+	smbuser         Disk      Home Directories
+SMB1 disabled -- no workgroup available
