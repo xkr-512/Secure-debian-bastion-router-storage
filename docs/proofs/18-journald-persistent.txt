@@ -1,0 +1,9 @@
+cli-client: 2026-01-22T22:10:50+01:00
+
+gw-bastion journald:
+Archived and active journals take up 87.2M in the file system.
+drwxr-sr-x+ 3 root systemd-journal 4096  9 janv. 04:41 /var/log/journal
+
+srv-storage journald:
+Archived and active journals take up 123.7M in the file system.
+drwxr-sr-x+ 3 root systemd-journal 4096  9 janv. 04:41 /var/log/journal
