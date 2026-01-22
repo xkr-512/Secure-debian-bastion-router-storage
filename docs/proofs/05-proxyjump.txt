@@ -1,0 +1,13 @@
+cli-client: 2026-01-22T19:24:14+01:00
+
+ssh gw-bastion:
+gw-bastion
+
+ssh srv-storage via ProxyJump:
+srv-storage
+
+ProxyJump evidence (filtered -v):
+debug1: Setting implicit ProxyCommand from ProxyJump: ssh -v -W '[%h]:%p' gw-bastion
+debug1: Connecting to 192.168.56.10 [192.168.56.10] port 22.
+Authenticated to 192.168.56.10 ([192.168.56.10]:22) using "publickey".
+Authenticated to 192.168.56.11 (via proxy) using "publickey".
