@@ -1,0 +1,1 @@
+----i---------e------- /srv/storage/samba/critical/important.conf

@@ -1,0 +1,2 @@
+drwxrwsrwt 2 root share 4096 22 janv. 21:57 /srv/storage/samba/dropbox
+total 0

@@ -1,0 +1,17 @@
+# file: srv/storage/samba/acl-project
+# owner: root
+# group: share
+# flags: -s-
+user::rwx
+user:sysadmin:r-x
+user:smbuser:rwx
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:sysadmin:r-x
+default:user:smbuser:rwx
+default:group::rwx
+default:mask::rwx
+default:other::---
+
