@@ -1,0 +1,118 @@
+cli-client: 2026-01-22T22:46:00+01:00
+
+== gw-bastion (router/bastion) ==
+### gw-bastion :: hostname; uptime
+gw-bastion
+ 22:46:01 up  5:23,  3 users,  load average: 0,00, 0,03, 0,02
+
+### gw-bastion :: ip -br a; ip r
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:fee5:337e/64 fe80::a00:27ff:fee5:337e/64 
+enp0s8           UP             192.168.56.10/24 fe80::a00:27ff:fe13:afdd/64 
+default via 10.0.2.2 dev enp0s3 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.10 
+
+### gw-bastion :: sudo nft list ruleset | sed -n '1,160p'
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iif "lo" accept
+		ct state established,related accept
+		iifname "enp0s8" ip saddr 192.168.56.0/24 tcp dport 22 accept
+		iifname "enp0s8" ip saddr 192.168.56.0/24 icmp type echo-request accept
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "enp0s8" oifname "enp0s3" ip saddr 192.168.56.0/24 accept
+		iifname "enp0s8" oifname "enp0s3" ip saddr 192.168.56.0/24 icmp type echo-request accept
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+table ip nat {
+	chain postrouting {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 192.168.56.0/24 oifname "enp0s3" masquerade
+	}
+}
+
+### gw-bastion :: ss -lntp | egrep ':22|:53|:67|:68|:123' || true
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      128             [::]:22           [::]:*          
+
+== srv-storage (storage/shares) ==
+### srv-storage :: hostname; uptime
+srv-storage
+ 22:46:04 up  3:05,  2 users,  load average: 0,02, 0,10, 0,12
+
+### srv-storage :: df -hT | sed -n '1,40p'
+Sys. de fichiers               Type     Taille Utilisé Dispo Uti% Monté sur
+udev                           devtmpfs   961M       0  961M   0% /dev
+tmpfs                          tmpfs      198M    3,9M  194M   2% /run
+/dev/sda1                      ext4        24G    1,8G   21G   9% /
+tmpfs                          tmpfs      987M       0  987M   0% /dev/shm
+tmpfs                          tmpfs      5,0M       0  5,0M   0% /run/lock
+tmpfs                          tmpfs      987M       0  987M   0% /tmp
+tmpfs                          tmpfs      1,0M       0  1,0M   0% /run/credentials/getty@tty1.service
+tmpfs                          tmpfs      198M     12K  198M   1% /run/user/1000
+/dev/mapper/vg_storage-lv_data ext4       9,8G    2,2M  9,3G   1% /srv/storage
+tmpfs                          tmpfs      1,0M       0  1,0M   0% /run/credentials/systemd-journald.service
+
+### srv-storage :: lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS | sed -n '1,60p'
+NAME                    SIZE TYPE  FSTYPE            MOUNTPOINTS
+sda                      25G disk                    
+├─sda1                 23,7G part  ext4              /
+├─sda2                    1K part                    
+└─sda5                  1,3G part  swap              [SWAP]
+sdb                      10G disk  linux_raid_member 
+└─md0                    10G raid1 LVM2_member       
+  └─vg_storage-lv_data   10G lvm   ext4              /srv/storage
+sdc                      10G disk  linux_raid_member 
+└─md0                    10G raid1 LVM2_member       
+  └─vg_storage-lv_data   10G lvm   ext4              /srv/storage
+sr0                    50,7M rom   iso9660           
+
+### srv-storage :: cat /proc/mdstat || true
+Personalities : [raid1] 
+md0 : active raid1 sdc[1] sdb[0]
+      10476544 blocks super 1.2 [2/2] [UU]
+      bitmap: 0/1 pages [0KB], 65536KB chunk
+
+unused devices: <none>
+
+### srv-storage :: sudo ss -lntp | egrep ':22|:2049|:445|:139' || true
+LISTEN 0      50           0.0.0.0:445        0.0.0.0:*    users:(("smbd",pid=19334,fd=30))                           
+LISTEN 0      4096         0.0.0.0:2049       0.0.0.0:*                                                               
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=757,fd=6))                              
+LISTEN 0      50           0.0.0.0:139        0.0.0.0:*    users:(("smbd",pid=19334,fd=31))                           
+LISTEN 0      50              [::]:445           [::]:*    users:(("smbd",pid=19334,fd=28))                           
+LISTEN 0      4096            [::]:2049          [::]:*                                                               
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=757,fd=7))                              
+LISTEN 0      50              [::]:139           [::]:*    users:(("smbd",pid=19334,fd=29))                           
+
+== cli-client (client) ==
+hostname: cli-client
+uptime:  22:46:06 up  4:50,  2 users,  load average: 0,07, 0,03, 0,00
+
+DNS check:
+2a04:4e42::644  debian.map.fastlydns.net deb.debian.org
+2a04:4e42:200::644 debian.map.fastlydns.net deb.debian.org
+
+NFS mount:
+192.168.56.11:/srv/storage/nfs on /mnt/nfs type nfs4 (rw,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=192.168.56.12,local_lock=none,addr=192.168.56.11)
+
+SMB check:
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	samba           Disk      
+	IPC$            IPC       IPC Service (Samba 4.22.6-Debian-4.22.6+dfsg-0+deb13u1)
+	smbuser         Disk      Home Directories
+SMB1 disabled -- no workgroup available
+
