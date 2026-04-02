@@ -1,4 +1,4 @@
-# Secure Debian Bastion Router Storage (VirtualBox)
+# Secure Debian Bastion Router Storage
 
 ## Overview
 Mini infrastructure Debian built in VirtualBox to practice real-world basics:
